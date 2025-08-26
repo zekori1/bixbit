@@ -8,6 +8,7 @@ BIXBIT_USER_URL = "https://api.bixbit.io/api/v1/user"
 email = 'morenomark2059@powerscrews.com'
 password = 'Test_password123'
 
+
 """
 Логин и получение токена
 """
@@ -30,7 +31,7 @@ print("User info (before logout):", user_resp.json())
 """
 Разлогин
 В Bixbit сессия хранится только через токен,
-поэтому разлогин — просто обнуление токена
+поэтому разлогин просто обнуление токена
 """
 
 token = None

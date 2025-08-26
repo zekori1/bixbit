@@ -16,6 +16,7 @@ import time
 
 
 
+
 fake = Faker()
 BASE_MAIL_URL = "https://api.mail.tm"
 BIXBIT_REG_URL = "https://api.bixbit.io/api/v1/auth/registration"
@@ -25,18 +26,18 @@ BIXBIT_USER_URL = "https://api.bixbit.io/api/v1/user"
 
 DEFAULT_PASSWORD = "Test_password123"
 
+
 """
 1: Создание уникального временного email
 """
+
 def create_mail_account(retries=5):
     for attempt in range(retries):
-
         domain_resp = requests.get(f"{BASE_MAIL_URL}/domains")
         domain_resp.raise_for_status()
         domain = domain_resp.json()["hydra:member"][0]["domain"]
         username = f"{fake.user_name()}{fake.random_int(1000,9999)}"
         email = f"{username}@{domain}"
-
 
         data = {"address": email, "password": DEFAULT_PASSWORD}
         resp = requests.post(f"{BASE_MAIL_URL}/accounts", json=data)
@@ -95,7 +96,7 @@ def register_bixbit(email):
 
 
 """
- 3 Получаем токен для почты
+3 Получаем токен для почты
 """
 def get_token(email, password=DEFAULT_PASSWORD, wait_seconds=5, retries=10):
 
